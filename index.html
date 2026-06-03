@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Jobs SG — Singapore AI Opportunities Intelligence</title>
+<meta name="description" content="Daily-updated AI, ML, and data science job opportunities in Singapore. Ranked, enriched, and analysed by AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f1f5f9;--card:#fff;--border:#e2e8f0;
+  --text:#0f172a;--muted:#64748b;--faint:#94a3b8;
+  --purple:#7c3aed;--purple-light:#ede9fe;
+  --green:#059669;--green-light:#d1fae5;
+  --blue:#2563eb;--blue-light:#dbeafe;
+  --amber:#d97706;--amber-light:#fef3c7;
+  --red:#dc2626;--red-light:#fee2e2;
+  --radius:12px;--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* Header */
+.header{background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f172a 100%);padding:28px 24px 0;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.header-inner{max-width:1200px;margin:0 auto}
+.header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:44px;height:44px;background:linear-gradient(135deg,#7c3aed,#4f46e5);border-radius:10px;display:grid;place-items:center;font-size:22px}
+.brand-name{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.brand-sub{font-size:12px;color:#94a3b8;margin-top:2px;font-family:'IBM Plex Mono',monospace}
+.header-meta{text-align:right;font-size:12px;color:#64748b;font-family:'IBM Plex Mono',monospace}
+.header-meta span{color:#a5b4fc}
+
+/* Pulse stats */
+.pulse{display:flex;gap:1px;background:rgba(255,255,255,.06);border-radius:var(--radius) var(--radius) 0 0;margin-top:20px;overflow:hidden}
+.pulse-item{flex:1;padding:16px 20px;text-align:center;background:rgba(255,255,255,.04)}
+.pulse-val{font-size:28px;font-weight:800;color:#fff;line-height:1}
+.pulse-val.up{color:#34d399}
+.pulse-val.down{color:#f87171}
+.pulse-lbl{font-size:11px;color:#94a3b8;margin-top:4px;letter-spacing:.5px;text-transform:uppercase;font-weight:500}
+
+/* Main layout */
+.main{max-width:1200px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:1fr}}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;background:rgba(0,0,0,.03);border-radius:10px;padding:4px;margin-bottom:16px}
+.tab{flex:1;text-align:center;padding:8px 12px;font-size:13px;font-weight:600;color:var(--muted);border-radius:7px;cursor:pointer;transition:all .15s}
+.tab.active{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+/* Cards */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border)}
+.card-header{padding:16px 20px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:14px;font-weight:700;color:var(--text)}
+.card-body{padding:16px 20px}
+
+/* Filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filter-select{padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:#fff;color:var(--text);font-family:'Inter',sans-serif;cursor:pointer;outline:none}
+.filter-select:focus{border-color:var(--purple)}
+.search-box{flex:1;min-width:180px;padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;outline:none}
+.search-box:focus{border-color:var(--purple)}
+
+/* Job cards */
+.job-card{padding:16px;border-bottom:1px solid var(--border);transition:background .1s;cursor:pointer}
+.job-card:last-child{border-bottom:none}
+.job-card:hover{background:#f8fafc}
+.job-row1{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.job-title{font-size:14px;font-weight:600;color:var(--text);flex:1;line-height:1.4}
+.job-title a{color:var(--blue)}
+.job-title a:hover{text-decoration:underline}
+.job-company{font-size:13px;color:var(--muted);margin-top:3px}
+.job-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-a{background:var(--green-light);color:#065f46}
+.badge-b{background:var(--blue-light);color:#1e3a8a}
+.badge-c{background:#f1f5f9;color:var(--muted)}
+.badge-tier1{background:var(--amber-light);color:#78350f}
+.badge-cat{background:var(--purple-light);color:#4c1d95}
+.badge-remote{background:#ecfdf5;color:#065f46}
+.badge-hybrid{background:#fef9c3;color:#713f12}
+.badge-source{background:#f1f5f9;color:var(--faint);font-family:'IBM Plex Mono',monospace;font-size:10px}
+.job-salary{font-size:13px;font-weight:600;color:var(--green);white-space:nowrap}
+.job-skills{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.skill-tag{background:#f8fafc;border:1px solid var(--border);color:var(--muted);padding:2px 8px;border-radius:6px;font-size:11px}
+.job-date{font-size:11px;color:var(--faint);font-family:'IBM Plex Mono',monospace;margin-top:4px}
+
+/* Pagination */
+.pagination{display:flex;justify-content:center;gap:4px;padding:16px}
+.page-btn{padding:6px 12px;border:1px solid var(--border);border-radius:6px;font-size:13px;cursor:pointer;background:#fff;color:var(--text)}
+.page-btn.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.page-btn:hover:not(.active){background:#f8fafc}
+
+/* Stats counter */
+.results-count{font-size:13px;color:var(--muted);margin-bottom:12px;font-family:'IBM Plex Mono',monospace}
+
+/* Sidebar sections */
+.sidebar-section{margin-bottom:16px}
+.brief-text{font-size:13px;color:#374151;line-height:1.75;white-space:pre-line}
+.trend-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)}
+.trend-row:last-child{border-bottom:none}
+.trend-name{font-size:13px;font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.trend-bar-wrap{flex:1;height:6px;background:#f1f5f9;border-radius:3px;margin:0 10px}
+.trend-bar{height:6px;background:var(--purple);border-radius:3px;transition:width .5s}
+.trend-count{font-size:12px;font-weight:600;color:var(--text);width:30px;text-align:right;font-family:'IBM Plex Mono',monospace}
+.trend-delta{font-size:11px;width:28px;text-align:right;font-family:'IBM Plex Mono',monospace}
+.delta-up{color:var(--green)}
+.delta-down{color:var(--red)}
+
+/* Company table */
+.co-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)}
+.co-row:last-child{border-bottom:none}
+.co-rank{font-size:12px;color:var(--faint);font-family:'IBM Plex Mono',monospace;width:20px}
+.co-name{font-size:13px;font-weight:500;flex:1}
+.co-count{font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace;width:30px;text-align:right}
+
+/* Salary chart */
+.salary-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)}
+.salary-row:last-child{border-bottom:none}
+.salary-role{font-size:12px;color:var(--muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.salary-val{font-size:13px;font-weight:600;color:var(--text);font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+
+/* Empty state */
+.empty{padding:40px;text-align:center;color:var(--faint)}
+.empty-icon{font-size:40px;margin-bottom:12px}
+.empty-text{font-size:14px}
+
+.panel{display:none}
+.panel.active{display:block}
+
+@media(max-width:600px){
+  .pulse{flex-wrap:wrap}
+  .pulse-item{flex:1 1 calc(50% - 1px);min-width:0}
+  .pulse-val{font-size:22px}
+  .header{padding:20px 16px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">🤖</div>
+        <div>
+          <div class="brand-name">AI Jobs SG</div>
+          <div class="brand-sub">Singapore AI Opportunities Intelligence</div>
+        </div>
+      </div>
+      <div class="header-meta" id="headerMeta">
+        <div>Updated <span id="updatedAt">—</span></div>
+        <div style="margin-top:3px;">Sources: <span id="sourceCount">—</span></div>
+      </div>
+    </div>
+    <div class="pulse" id="pulse">
+      <div class="pulse-item"><div class="pulse-val" id="pTotal">—</div><div class="pulse-lbl">Jobs (30 days)</div></div>
+      <div class="pulse-item"><div class="pulse-val" id="pNew">—</div><div class="pulse-lbl">New This Week</div></div>
+      <div class="pulse-item"><div class="pulse-val" id="pWow">—</div><div class="pulse-lbl">vs Last Week</div></div>
+      <div class="pulse-item"><div class="pulse-val" id="pAGrade">—</div><div class="pulse-lbl">Grade A Roles</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+  <!-- Left: Jobs panel -->
+  <div>
+    <div class="tabs" id="tabs">
+      <div class="tab active" onclick="switchTab('jobs')">💼 Jobs</div>
+      <div class="tab" onclick="switchTab('skills')">📊 Skills & Trends</div>
+      <div class="tab" onclick="switchTab('brief')">🧠 Weekly Brief</div>
+    </div>
+
+    <!-- Jobs Panel -->
+    <div class="panel active" id="panel-jobs">
+      <div class="filters">
+        <input class="search-box" id="searchBox" type="text" placeholder="Search title, company, skill..." oninput="filterJobs()">
+        <select class="filter-select" id="filterGrade" onchange="filterJobs()">
+          <option value="">All Grades</option>
+          <option value="A">Grade A</option>
+          <option value="B">Grade B</option>
+          <option value="C">Grade C</option>
+        </select>
+        <select class="filter-select" id="filterCat" onchange="filterJobs()">
+          <option value="">All Categories</option>
+        </select>
+        <select class="filter-select" id="filterSeniority" onchange="filterJobs()">
+          <option value="">All Levels</option>
+          <option value="junior">Junior</option>
+          <option value="mid">Mid</option>
+          <option value="senior">Senior</option>
+          <option value="lead">Lead / Principal</option>
+        </select>
+        <select class="filter-select" id="filterRemote" onchange="filterJobs()">
+          <option value="">Any Arrangement</option>
+          <option value="remote">Remote</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="onsite">Onsite</option>
+        </select>
+      </div>
+      <div class="results-count" id="resultsCount"></div>
+      <div class="card" id="jobsList"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+
+    <!-- Skills Panel -->
+    <div class="panel" id="panel-skills">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header"><span class="card-title">Top Skills in Demand (30 days)</span><span style="font-size:12px;color:var(--muted);">count · 7d change</span></div>
+        <div class="card-body" id="skillsPanel"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Avg Monthly Salary by Role (SGD)</span></div>
+        <div class="card-body" id="salaryPanel"></div>
+      </div>
+    </div>
+
+    <!-- Brief Panel -->
+    <div class="panel" id="panel-brief">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🧠 Weekly Intelligence Brief</span>
+          <span style="font-size:12px;color:var(--muted);" id="briefDate"></span>
+        </div>
+        <div class="card-body">
+          <p id="briefText" class="brief-text"></p>
+          <p style="margin-top:16px;font-size:12px;color:var(--faint);">Updated weekly every Monday · Powered by Claude AI</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Sidebar -->
+  <div>
+    <!-- Category breakdown -->
+    <div class="card sidebar-section">
+      <div class="card-header"><span class="card-title">Role Categories</span></div>
+      <div class="card-body" id="catPanel"></div>
+    </div>
+
+    <!-- Top hiring companies -->
+    <div class="card sidebar-section">
+      <div class="card-header"><span class="card-title">🔥 Hottest Hiring Companies</span><span style="font-size:12px;color:var(--muted);">30d</span></div>
+      <div class="card-body" id="companiesPanel"></div>
+    </div>
+
+    <!-- Sources -->
+    <div class="card sidebar-section">
+      <div class="card-header"><span class="card-title">Data Sources</span></div>
+      <div class="card-body" id="sourcesPanel"></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>
