@@ -1,1 +1,240 @@
-{}
+{
+  "computed_at": "2026-06-04 01:23 SGT",
+  "total_30d": 693,
+  "total_7d": 384,
+  "wow_change": 209,
+  "wow_pct": 119.4,
+  "top_skills": [
+    {
+      "skill": "R",
+      "count": 685,
+      "delta_7d": 208
+    },
+    {
+      "skill": "Go",
+      "count": 226,
+      "delta_7d": 53
+    },
+    {
+      "skill": "Scala",
+      "count": 108,
+      "delta_7d": 42
+    },
+    {
+      "skill": "RAG",
+      "count": 75,
+      "delta_7d": 24
+    },
+    {
+      "skill": "AWS",
+      "count": 66,
+      "delta_7d": 14
+    },
+    {
+      "skill": "Azure",
+      "count": 62,
+      "delta_7d": 7
+    },
+    {
+      "skill": "TensorFlow",
+      "count": 58,
+      "delta_7d": 2
+    },
+    {
+      "skill": "Python",
+      "count": 44,
+      "delta_7d": 13
+    },
+    {
+      "skill": "SQL",
+      "count": 40,
+      "delta_7d": 21
+    },
+    {
+      "skill": "Spark",
+      "count": 25,
+      "delta_7d": 9
+    },
+    {
+      "skill": "Kubernetes",
+      "count": 21,
+      "delta_7d": 9
+    },
+    {
+      "skill": "Tableau",
+      "count": 21,
+      "delta_7d": 10
+    },
+    {
+      "skill": "PyTorch",
+      "count": 20,
+      "delta_7d": -4
+    },
+    {
+      "skill": "Java",
+      "count": 17,
+      "delta_7d": 7
+    },
+    {
+      "skill": "TypeScript",
+      "count": 13,
+      "delta_7d": 8
+    },
+    {
+      "skill": "Databricks",
+      "count": 13,
+      "delta_7d": -4
+    },
+    {
+      "skill": "Airflow",
+      "count": 9,
+      "delta_7d": 2
+    },
+    {
+      "skill": "Docker",
+      "count": 7,
+      "delta_7d": 5
+    },
+    {
+      "skill": "React",
+      "count": 6,
+      "delta_7d": 3
+    },
+    {
+      "skill": "Power BI",
+      "count": 6,
+      "delta_7d": 6
+    }
+  ],
+  "categories": [
+    {
+      "name": "Other AI",
+      "count": 201
+    },
+    {
+      "name": "GenAI/LLM",
+      "count": 176
+    },
+    {
+      "name": "Data Science",
+      "count": 94
+    },
+    {
+      "name": "ML Engineering",
+      "count": 65
+    },
+    {
+      "name": "AI Infrastructure",
+      "count": 59
+    },
+    {
+      "name": "AI Research",
+      "count": 50
+    },
+    {
+      "name": "AI Consulting/Sales",
+      "count": 37
+    },
+    {
+      "name": "AI Product",
+      "count": 11
+    }
+  ],
+  "top_companies": [
+    {
+      "company": "NANYANG TECHNOLOGICAL UNIVERSITY",
+      "jobs": 34,
+      "tier": 2
+    },
+    {
+      "company": "GOOGLE ASIA PACIFIC PTE. LTD.",
+      "jobs": 33,
+      "tier": 1
+    },
+    {
+      "company": "A*STAR RESEARCH ENTITIES",
+      "jobs": 25,
+      "tier": 1
+    },
+    {
+      "company": "NATIONAL UNIVERSITY OF SINGAPORE",
+      "jobs": 24,
+      "tier": 2
+    },
+    {
+      "company": "BYTEDANCE PTE. LTD.",
+      "jobs": 19,
+      "tier": 1
+    },
+    {
+      "company": "CBRE PTE. LTD.",
+      "jobs": 16,
+      "tier": 2
+    },
+    {
+      "company": "KEYSIGHT TECHNOLOGIES SINGAPORE (SALES) PTE. LTD.",
+      "jobs": 9,
+      "tier": 2
+    },
+    {
+      "company": "PERSOL SINGAPORE PTE. LTD.",
+      "jobs": 9,
+      "tier": 2
+    },
+    {
+      "company": "HYPERSCAL SOLUTIONS PTE. LTD.",
+      "jobs": 8,
+      "tier": 2
+    },
+    {
+      "company": "MANPOWER STAFFING SERVICES (SINGAPORE) PTE LTD",
+      "jobs": 8,
+      "tier": 2
+    },
+    {
+      "company": "DADACONSULTANTS PTE. LTD.",
+      "jobs": 8,
+      "tier": 2
+    },
+    {
+      "company": "RANDSTAD PTE. LIMITED",
+      "jobs": 7,
+      "tier": 2
+    },
+    {
+      "company": "TEKISHUB CONSULTING SERVICES PTE. LTD.",
+      "jobs": 6,
+      "tier": 2
+    },
+    {
+      "company": "MICRON SEMICONDUCTOR ASIA OPERATIONS PTE. LTD.",
+      "jobs": 6,
+      "tier": 1
+    },
+    {
+      "company": "GRABTAXI HOLDINGS PTE. LTD.",
+      "jobs": 6,
+      "tier": 1
+    }
+  ],
+  "grade_dist": {
+    "B": 313,
+    "A": 325,
+    "C": 55
+  },
+  "salary_by_cat": {
+    "Other AI": 6590,
+    "ML Engineering": 7510,
+    "AI Product": 18681,
+    "AI Consulting/Sales": 6399,
+    "GenAI/LLM": 7271,
+    "Data Science": 6692,
+    "AI Research": 6653,
+    "AI Infrastructure": 6888
+  },
+  "sources": {
+    "mycareersfuture": 693
+  },
+  "a_grade_7d": 181,
+  "brief": "**Singapore AI Job Market Brief \u2014 Week of 2 June 2026**\n\n**Market Pulse**\nThe Singapore AI market posted a sharp weekly surge: 384 new roles this week alone, up 119% from the prior week, bringing the 30-day total to 693. That kind of week-on-week doubling signals active headcount expansion, not just backfill \u2014 companies are in growth mode. With 181 Grade A opportunities in a single week, quality is keeping pace with volume, which is unusual and worth acting on now.\n\n**Skills & Roles**\nGenAI/LLM (176 roles) is neck-and-neck with the catch-all \"Other AI\" bucket (201), confirming that applied LLM work has fully mainstreamed from niche to core hiring category. Infrastructure-adjacent skills \u2014 Kubernetes, Spark, AWS, Azure \u2014 are appearing alongside RAG and Python, signalling that employers want engineers who can ship and scale models, not just prototype them. R, Go, and Scala showing up in the top skills list points to a maturing data stack: companies are moving past Python-only pipelines into production-grade distributed systems.\n\n**Where to Focus**\nAI Product roles carry a stark salary outlier at SGD 18,681/month average \u2014 roughly 2.5\u00d7 every other category \u2014 making any product-facing AI role the highest-leverage target if your background stretches that way. On volume and brand, NTU, NUS, A\\*STAR, and Google APAC are the week's heaviest hirers, spanning research to engineering; ByteDance and Keysight add commercial and hardware-adjacent exposure. For ML Engineering (SGD 7,510/month) and AI Infrastructure (SGD 6,888/month), the combination of solid pay, high Grade A count, and infrastructure skill demand makes these the most accessible high-quality pockets for practitioners who aren't yet positioned for product roles."
+}
